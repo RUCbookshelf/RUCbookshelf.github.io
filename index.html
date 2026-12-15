@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Sylvan's Study</title>
+<style>body{background:#211b17;color:#fbedd7;margin:0}a{color:inherit}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#211b17}</style>
+<noscript><a href="/study-notes/">Sylvan's Study</a></noscript>
+<body>
+<script>
+const frame=document.createElement('iframe')
+frame.title="Sylvan's Study"
+frame.src='/study-notes/'+location.hash
+frame.onload=()=>{
+  const win=frame.contentWindow
+  const sync=()=>{if(win.location.hash!==location.hash)history.replaceState(null,'','/'+win.location.hash)}
+  frame.focus()
+  win.addEventListener('hashchange',sync)
+  window.onhashchange=()=>{if(win.location.hash!==location.hash)win.location.hash=location.hash}
+}
+document.body.append(frame)
+</script>
+</body>
+</html>
