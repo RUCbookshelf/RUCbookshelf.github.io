@@ -16,7 +16,15 @@ frame.src='/study-notes/?v=e7cff54'+location.hash
 frame.onload=()=>{
   const win=frame.contentWindow
   const sync=()=>{if(win.location.hash!==location.hash)history.replaceState(null,'','/'+win.location.hash)}
-  frame.focus()
+  win.focus()
+  win.requestAnimationFrame(()=>{
+    const doc=win.document
+    const room=doc.querySelector('#study[open].aiming')
+    if(!room || doc.querySelector('dialog[open]:not(#study)'))return
+    if(room.querySelector('#sSkyBox:not([hidden]),#sList:not([hidden])'))return
+    if(doc.activeElement===doc.body || doc.activeElement===room)
+      room.querySelector('#sceneMount canvas')?.focus({preventScroll:true})
+  })
   win.addEventListener('hashchange',sync)
   window.onhashchange=()=>{if(win.location.hash!==location.hash)win.location.hash=location.hash}
 }
