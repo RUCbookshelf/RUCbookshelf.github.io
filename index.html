@@ -11,7 +11,7 @@
 <script>
 const frame=document.createElement('iframe')
 frame.title="Sylvan's Study"
-frame.src='/study-notes/'+location.hash
+frame.src='/study-notes/?v=98b0224'+location.hash
 frame.onload=()=>{
   const win=frame.contentWindow
   const sync=()=>{if(win.location.hash!==location.hash)history.replaceState(null,'','/'+win.location.hash)}
