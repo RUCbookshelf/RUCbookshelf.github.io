@@ -12,7 +12,7 @@
 const frame=document.createElement('iframe')
 frame.allow="autoplay 'self'"
 frame.title="Sylvan's Study"
-frame.src='/study-notes/?v=e7cff54'+location.hash
+frame.src='/study-notes/?v=c611cb7'+location.hash
 frame.onload=()=>{
   const win=frame.contentWindow
   const sync=()=>{if(win.location.hash!==location.hash)history.replaceState(null,'','/'+win.location.hash)}
